@@ -59,8 +59,12 @@ async function renderChart() {
     .data(root.descendants())
     .join("circle")
       .attr("transform", d => `rotate(${d.x * 180 / Math.PI - 90}) translate(${d.y},0)`)
-      .attr("fill", d => d.children ? "#555" : "#999")
-      .attr("r", 2.5);
+      .attr("fill", d => {
+        if (d.depth === 0) return "#d62728";
+        if (d.depth === 1) return d.children && d.children.length > 0 ? "#1f77b4" : "#17becf";
+        return "#ff7f0e";
+      })
+      .attr("r", d => d.depth === 0 ? 5 : 3);
 
   // Append labels.
   svg.append("g")
